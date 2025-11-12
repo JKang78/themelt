@@ -3,9 +3,9 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { Navbar } from "@/components/navbar";
 
-const title = "The Melt";
+const title = "The Melt Korea";
 const description =
-  "A dual-perspective news dashboard that curates left and right viewpoints on the day’s top stories.";
+  "한국 주요 이슈를 진보·중도·보수 시각으로 동시에 비교해 볼 수 있는 듀얼 뷰 뉴스 대시보드";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://themelt.vercel.app"),
@@ -34,7 +34,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="ko" className="dark" suppressHydrationWarning>
       <body className="bg-zinc-950 text-zinc-100 font-sans">
         <Providers>
           <Navbar />

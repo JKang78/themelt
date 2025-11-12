@@ -1,13 +1,13 @@
-# The Melt
+# The Melt Korea
 
-The Melt is a dual-perspective news dashboard that curates trending stories from across the political spectrum. Each topic pairs reporting from progressive and conservative outlets, annotates the leaning on a nine-point scale, and links directly to the original source.
+The Melt Korea is a dual-perspective news dashboard focused on **Korean politics, economy, and society**. Inspired by Ground News, it pairs the same topic from progressive, centrist, and conservative outlets, annotates each card with a nine-point leaning score, and links straight to the original reporting.
 
 ## ✨ Highlights
 
-- **Real-time Melt dashboard** – Home page summarises the day’s focus topics, paired news cards, and trending keywords.
-- **Full-spectrum feed** – Filterable `/news` page lets readers browse all curated articles by leaning (left/center/right) and topical tags.
-- **Project showcase** – `/projects` highlights open tooling and experiments that power the platform.
-- **Mission driven** – `/about` documents the editorial philosophy, workflow, and ways to contribute.
+- **한국 이슈 비교 대시보드** – 홈 화면에서 오늘의 쟁점, 좌·우 카드, 트렌딩 키워드를 Ground News 스타일로 제공합니다.
+- **Full-spectrum feed** – `/news` 페이지에서 스펙트럼(진보/중도/보수)과 태그별 필터링이 가능합니다.
+- **Project showcase** – `/projects`에서 데이터 파이프라인, UI 키트 등 오픈소스 실험을 소개합니다.
+- **Mission driven** – `/about`에 서비스 철학, 큐레이션 워크플로, 기여 방법을 정리했습니다.
 - **Dark mode by default** – Class-based theming with a persistent toggle.
 - **API ready** – `/api/news` serves the current curated payload for integrations.
 
@@ -16,7 +16,7 @@ The Melt is a dual-perspective news dashboard that curates trending stories from
 | Layer            | Tools |
 | ---------------- | ----- |
 | Framework        | [Next.js 16](https://nextjs.org) with the App Router and TypeScript |
-| Styling          | [Tailwind CSS 4](https://tailwindcss.com) (class-based dark mode) |
+| Styling          | [Tailwind CSS 4](https://tailwindcss.com) (class-based dark mode, Ground News inspired cards) |
 | Theming          | Lightweight clone of [`next-themes`](https://github.com/pacocoursey/next-themes) for client-side theme persistence |
 | Icons            | Inline React exports of [Lucide](https://lucide.dev) icons (MIT licensed) |
 | Deployment       | [Vercel](https://vercel.com) |
@@ -73,16 +73,16 @@ src/
   "generatedAt": "2025-11-12T00:00:00.000Z",
   "articles": [
     {
-      "id": "climate-left",
-      "title": "Progressives hail climate jobs act as a just transition milestone",
+      "id": "nomination-left",
+      "title": "혁신공천 요구 커지는 민주당…청년·여성 전면 배치 주장",
       "spectrum": 2,
-      "tags": ["Climate", "Labor", "Energy"],
-      "url": "https://example.com/progressive-climate-jobs"
+      "tags": ["선거", "민주당", "청년정치"],
+      "url": "https://www.hani.co.kr/arti/politics/assembly/"
     }
     // ...
   ],
   "pairedStories": [/* grouped left/right pairs */],
-  "trendingKeywords": ["Inflation Relief", "AI Regulation", "Climate Action"]
+  "trendingKeywords": ["총선 공천", "한일 정상회담", "전세 사기"]
 }
 ```
 

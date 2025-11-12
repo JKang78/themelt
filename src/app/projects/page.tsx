@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Projects",
-  description: "Open-source experiments and tooling created for The Melt.",
+  title: "프로젝트",
+  description: "The Melt Korea가 운영하는 오픈소스 실험과 자동화 도구",
 };
 
 const projects = [
   {
     name: "Meltstream",
     description:
-      "An ingestion pipeline that normalizes RSS feeds, newsletters, and government releases into a unified vector store.",
-    status: "In beta",
+      "국내 주요 언론 RSS·브리핑·정부 발표문을 수집해 하나의 벡터 스토어로 정규화하는 데이터 파이프라인",
+    status: "베타",
     links: [
       { href: "https://github.com/themelt-labs/meltstream", label: "GitHub" },
       { href: "https://themelt.news/docs/meltstream", label: "Docs" },
@@ -20,15 +20,15 @@ const projects = [
   {
     name: "Spectrum Kit",
     description:
-      "A React component library that renders political leaning badges, comparators, and timeline charts.",
-    status: "Design review",
+      "Ground News 스타일 비교 카드, 스펙트럼 배지, 타임라인 차트를 제공하는 React UI 패키지",
+    status: "디자인 검토",
     links: [{ href: "https://github.com/themelt-labs/spectrum-kit", label: "GitHub" }],
   },
   {
     name: "Signal Studio",
     description:
-      "Interactive notebooks that combine civic datasets and newsroom research with promptable AI helpers.",
-    status: "Prototype",
+      "언론 조사·공공데이터를 결합해 AI 보조와 함께 분석할 수 있는 인터랙티브 노트북 환경",
+    status: "프로토타입",
     links: [{ href: "https://github.com/themelt-labs/signal-studio", label: "GitHub" }],
   },
 ];
@@ -37,10 +37,10 @@ export default function ProjectsPage() {
   return (
     <div className="space-y-10">
       <section className="space-y-4">
-        <p className="text-xs uppercase tracking-[0.35em] text-amber-300/80">Experiments</p>
-        <h1 className="text-3xl font-semibold text-zinc-50">Open tooling from The Melt</h1>
+        <p className="text-xs tracking-[0.35em] text-amber-300/80">실험 노트</p>
+        <h1 className="text-3xl font-semibold text-zinc-50">The Melt Korea의 오픈 실험</h1>
         <p className="max-w-2xl text-sm text-zinc-400">
-          Our open-source experiments explore ways to make civic information more legible. Contribute on GitHub or remix the components for your newsroom, classroom, or research collective.
+          우리는 Ground News식 비교 경험을 한국 뉴스에 맞게 재해석하기 위해 다양한 오픈소스 도구를 제작합니다. 깃허브에서 기여하거나, 여러분의 뉴스룸과 시민단체 프로젝트에 맞게 변형해 사용해 보세요.
         </p>
       </section>
 
@@ -74,7 +74,7 @@ export default function ProjectsPage() {
 
       <section className="rounded-2xl border border-amber-400/40 bg-amber-500/10 p-6 text-sm text-amber-100/80">
         <p>
-          Building something similar? Share your work with <a href="mailto:hello@themelt.news" className="font-semibold text-amber-50">hello@themelt.news</a> or drop a note in our
+          비슷한 실험을 하고 계신가요? <a href="mailto:hello@themelt.news" className="font-semibold text-amber-50">hello@themelt.news</a>로 사례를 공유하거나
           {" "}
           <Link
             href="https://github.com/themelt-labs"
@@ -82,9 +82,9 @@ export default function ProjectsPage() {
             rel="noopener noreferrer"
             className="font-semibold text-amber-50"
           >
-            community repos
+            GitHub 커뮤니티
           </Link>
-          .
+          에 이슈를 남겨 주세요.
         </p>
       </section>
     </div>

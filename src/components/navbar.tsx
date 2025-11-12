@@ -6,10 +6,10 @@ import { Moon, Sun, Sparkles } from "lucide-react";
 import { useTheme } from "next-themes";
 
 const links = [
-  { href: "/", label: "Home" },
-  { href: "/news", label: "News" },
-  { href: "/projects", label: "Projects" },
-  { href: "/about", label: "About" },
+  { href: "/", label: "홈" },
+  { href: "/news", label: "뉴스" },
+  { href: "/projects", label: "프로젝트" },
+  { href: "/about", label: "소개" },
 ];
 
 export function Navbar() {
@@ -19,7 +19,7 @@ export function Navbar() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 border-b border-white/5 bg-zinc-950/70 px-6 py-4">
         <Link href="/" className="flex items-center gap-2 text-lg font-semibold text-amber-200">
           <Sparkles className="size-5 text-amber-400" />
-          The Melt
+          The Melt Korea
         </Link>
         <nav className="hidden items-center gap-6 text-sm text-zinc-400 md:flex">
           {links.map((link) => {
@@ -52,9 +52,9 @@ function DonateButton() {
       href="https://opencollective.com/themelt"
       target="_blank"
       rel="noopener noreferrer"
-      className="hidden rounded-full border border-amber-400/40 bg-amber-500/10 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-amber-200 transition hover:border-amber-300 hover:bg-amber-400/20 md:inline-flex"
+      className="hidden rounded-full border border-amber-400/40 bg-amber-500/10 px-4 py-2 text-xs font-semibold text-amber-200 transition hover:border-amber-300 hover:bg-amber-400/20 md:inline-flex"
     >
-      Support
+      후원하기
     </Link>
   );
 }

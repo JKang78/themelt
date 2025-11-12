@@ -5,10 +5,10 @@ import { NewsCard } from "./news-card";
 import type { NewsArticle } from "@/data/mockNews";
 
 const leaningFilters = [
-  { id: "all", label: "All" },
-  { id: "left", label: "Left" },
-  { id: "center", label: "Center" },
-  { id: "right", label: "Right" },
+  { id: "all", label: "전체" },
+  { id: "left", label: "진보" },
+  { id: "center", label: "중도" },
+  { id: "right", label: "보수" },
 ] as const;
 
 type LeaningFilter = (typeof leaningFilters)[number]["id"];
@@ -44,10 +44,10 @@ export function NewsFeed({ articles }: Props) {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col gap-4 rounded-2xl border border-white/5 bg-zinc-900/30 p-6 shadow-inner shadow-black/40 md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-3 text-sm font-medium text-zinc-400">
+      <div className="flex flex-col gap-4 rounded-3xl border border-white/10 bg-zinc-950/70 p-6 shadow-inner shadow-black/60 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center gap-3 text-sm font-medium text-zinc-300">
           <span className="hidden text-xs uppercase tracking-wide text-zinc-500 md:block">
-            Political spectrum
+            스펙트럼 선택
           </span>
           <div className="flex flex-wrap gap-2">
             {leaningFilters.map((filter) => (
@@ -55,9 +55,9 @@ export function NewsFeed({ articles }: Props) {
                 key={filter.id}
                 type="button"
                 onClick={() => setLeaning(filter.id)}
-                className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wide transition ${
+                className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
                   leaning === filter.id
-                    ? "bg-amber-400/20 text-amber-200"
+                    ? "bg-amber-400/25 text-amber-100 shadow-sm"
                     : "bg-zinc-800/60 text-zinc-400 hover:text-zinc-200"
                 }`}
               >
@@ -66,16 +66,16 @@ export function NewsFeed({ articles }: Props) {
             ))}
           </div>
         </div>
-        <label className="flex w-full flex-col gap-2 text-xs uppercase tracking-wide text-zinc-500 md:w-auto">
-          Topic filter
+        <label className="flex w-full flex-col gap-2 text-xs font-semibold text-zinc-500 md:w-auto">
+          태그 필터
           <select
             value={topic}
             onChange={(event) => setTopic(event.target.value)}
-            className="w-full rounded-xl border border-white/10 bg-zinc-900/60 px-4 py-2 text-sm text-zinc-100 focus:border-amber-400 focus:outline-none"
+            className="w-full rounded-xl border border-white/10 bg-zinc-900/70 px-4 py-2 text-sm text-zinc-100 focus:border-amber-400 focus:outline-none"
           >
             {topics.map((value) => (
               <option key={value} value={value}>
-                {value === "all" ? "All topics" : value}
+                {value === "all" ? "전체 태그" : value}
               </option>
             ))}
           </select>
