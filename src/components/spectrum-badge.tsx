@@ -1,21 +1,21 @@
-import type { SpectrumScore } from "@/data/mockNews";
+"use client";
 
-const spectrumMap = [
-  { range: [1, 3] as const, label: "진보 성향", gradient: "from-sky-500 to-indigo-500" },
-  { range: [4, 6] as const, label: "중도 성향", gradient: "from-emerald-400 to-lime-500" },
-  { range: [7, 9] as const, label: "보수 성향", gradient: "from-rose-500 to-orange-500" },
-] as const;
+import { cn } from "@/lib/utils";
 
-export function SpectrumBadge({ score }: { score: SpectrumScore }) {
-  const entry = spectrumMap.find(({ range: [start, end] }) => score >= start && score <= end);
-  const { label, gradient } = entry ?? spectrumMap[1];
+export type Tone = "left" | "center" | "right";
+
+export function SpectrumBadge({ tone }: { tone: Tone }) {
+  const toneColors = {
+    left: "bg-blue-500 text-blue-100",
+    center: "bg-gray-500 text-gray-100",
+    right: "bg-red-500 text-red-100",
+  };
 
   return (
-    <span
-      className={`inline-flex items-center gap-1 rounded-full bg-gradient-to-r ${gradient} px-3 py-1 text-xs font-semibold text-white shadow-sm shadow-black/40`}
-    >
-      <span>{label}</span>
-      <span className="font-mono text-[10px] opacity-75">{score}/9</span>
+    <span className={cn("rounded-full px-2 py-0.5 text-xs font-medium", toneColors[tone])}>
+      {tone === "left" && "좌"}
+      {tone === "center" && "중도"}
+      {tone === "right" && "우"}
     </span>
   );
 }
