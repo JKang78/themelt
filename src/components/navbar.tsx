@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Moon, Sparkles, Sun } from "lucide-react";
+import { Moon, Sun, Sparkles } from "lucide-react";
 import { useTheme } from "next-themes";
-
 import { trendingKeywords } from "@/data/mockNews";
 
 const links = [
@@ -34,7 +33,9 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`transition hover:text-amber-300 ${isActive ? "text-amber-200" : ""}`}
+                  className={`transition hover:text-amber-300 ${
+                    isActive ? "text-amber-200" : ""
+                  }`}
                 >
                   {link.label}
                 </Link>
@@ -91,18 +92,13 @@ function DonateButton() {
 }
 
 function ThemeToggle() {
-  const { theme, resolvedTheme, setTheme } = useTheme();
-  const isDark = theme === "system" ? resolvedTheme === "dark" : theme === "dark";
-  const Icon = isDark ? Sun : Moon;
-  const nextTheme = isDark ? "light" : "dark";
+  const { theme, setTheme } = useTheme();
   return (
     <button
-      type="button"
-      onClick={() => setTheme(nextTheme)}
-      className="flex size-10 items-center justify-center rounded-full border border-white/10 bg-zinc-900/60 text-amber-200 transition hover:border-amber-300 hover:text-amber-100"
-      aria-label="Toggle theme"
+      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-amber-200 transition hover:bg-white/10"
     >
-      <Icon className="size-5" />
+      {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
     </button>
   );
 }
