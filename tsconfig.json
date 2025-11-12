@@ -19,7 +19,9 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "lucide-react": ["./src/vendor/lucide-react.tsx"],
+      "next-themes": ["./src/vendor/next-themes.tsx"]
     }
   },
   "include": [
