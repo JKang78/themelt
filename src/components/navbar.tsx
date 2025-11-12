@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Moon, Sun, Sparkles } from "lucide-react";
+import { Moon, Sparkles, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
+
+import { trendingKeywords } from "@/data/mockNews";
 
 const links = [
   { href: "/", label: "홈" },
@@ -12,16 +14,13 @@ const links = [
   { href: "/about", label: "소개" },
 ];
 
+const tickerKeywords = trendingKeywords.slice(0, 6);
+
 export function Navbar() {
   const pathname = usePathname();
   return (
     <header className="fixed inset-x-0 top-0 z-50 text-sm">
-      <div className="hidden border-b border-white/5 bg-black/40 px-6 py-2 text-[11px] uppercase tracking-[0.35em] text-zinc-500 backdrop-blur-xl md:flex">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between">
-          <span>Seoul · 대한민국 · 실시간 업데이트</span>
-          <span>The Melt Korea Lab</span>
-        </div>
-      </div>
+      <BiasTicker />
       <div className="border-b border-white/5 bg-zinc-950/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
           <Link href="/" className="flex items-center gap-2 text-lg font-semibold text-amber-200">
@@ -49,6 +48,32 @@ export function Navbar() {
         </div>
       </div>
     </header>
+  );
+}
+
+function BiasTicker() {
+  return (
+    <div className="hidden border-b border-white/5 bg-black/40 px-6 py-2 text-[11px] uppercase tracking-[0.35em] text-zinc-500 backdrop-blur-xl md:block">
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-6 overflow-hidden">
+        <div className="flex items-center gap-4">
+          <span className="inline-flex items-center gap-2 text-zinc-400">
+            <Sparkles className="size-4 text-amber-300" />
+            오늘의 트렌드
+          </span>
+          <div className="flex flex-wrap gap-4">
+            {tickerKeywords.map((keyword) => (
+              <span key={keyword} className="inline-flex items-center gap-2 text-zinc-500">
+                <span className="size-1.5 rounded-full bg-zinc-500/40" aria-hidden="true" />
+                #{keyword}
+              </span>
+            ))}
+          </div>
+        </div>
+        <span className="hidden items-center gap-2 text-zinc-500 lg:inline-flex">
+          Bias Monitor · KST 15:00 업데이트
+        </span>
+      </div>
+    </div>
   );
 }
 

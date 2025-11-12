@@ -49,39 +49,52 @@ export function NewsCard({ article }: { article: NewsArticle }) {
     <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/5 bg-zinc-950/60 shadow-[0_18px_45px_-28px_rgba(0,0,0,0.85)] transition-transform duration-300 hover:-translate-y-1.5 hover:border-white/15 hover:shadow-[0_26px_60px_-28px_rgba(0,0,0,0.85)]">
       <span className={`pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${tone.accent}`} aria-hidden="true" />
       <div className="flex flex-1 flex-col gap-5 p-6">
-        <div className="flex items-center justify-between text-xs text-zinc-400">
-          <span className="inline-flex items-center gap-2">
-            <span className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[11px] font-semibold text-zinc-100/90 ${tone.badgeBorder} ${tone.badgeBg}`}>
-              <span className={`size-2 rounded-full ${tone.dot}`} aria-hidden="true" />
-              {tone.label}
-            </span>
-          </span>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <SpectrumBadge score={article.spectrum} variant="compact" />
           <time dateTime={article.publishedAt} className="text-[11px] uppercase tracking-[0.3em] text-zinc-500">
             {article.displayDate}
           </time>
         </div>
-        <div className="flex items-center gap-2 text-[13px] text-zinc-400">
-          <Newspaper className="size-4 text-zinc-300" />
-          <span className="font-semibold text-zinc-200">{article.source}</span>
-          <span className="text-zinc-600" aria-hidden="true">
-            •
-          </span>
-          <span className="text-zinc-400">{article.topic}</span>
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center gap-2 text-[12px] uppercase tracking-[0.25em] text-zinc-500">
+            <span className="inline-flex items-center gap-2 text-zinc-400">
+              <Newspaper className="size-4 text-zinc-300" />
+              <span className="font-semibold tracking-normal text-zinc-200">{article.source}</span>
+            </span>
+            <span className="text-zinc-600" aria-hidden="true">
+              •
+            </span>
+            <span className="tracking-normal text-zinc-400">{article.topic}</span>
+          </div>
+          <div className="space-y-3">
+            <h3 className="text-xl font-semibold leading-tight text-zinc-50">
+              <Link
+                href={article.url}
+                className="inline-flex items-start gap-2"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>{article.title}</span>
+                <ArrowUpRight className="size-5 shrink-0 opacity-0 transition duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100" />
+              </Link>
+            </h3>
+            <p className="text-sm leading-relaxed text-zinc-300/90">{article.excerpt}</p>
+          </div>
         </div>
-        <SpectrumBadge score={article.spectrum} />
-        <div className="space-y-3">
-          <h3 className="text-xl font-semibold leading-tight text-zinc-50">
-            <Link
-              href={article.url}
-              className="inline-flex items-start gap-2"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>{article.title}</span>
-              <ArrowUpRight className="size-5 shrink-0 opacity-0 transition duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100" />
-            </Link>
-          </h3>
-          <p className="text-sm leading-relaxed text-zinc-300/90">{article.excerpt}</p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 text-[11px] text-zinc-500">
+          <span className="inline-flex items-center gap-2 text-zinc-400">
+            <span className={`size-2 rounded-full ${tone.dot}`} aria-hidden="true" />
+            <span className="font-semibold text-zinc-200">{tone.label}</span>
+          </span>
+          <Link
+            href={article.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1 text-[11px] font-medium text-zinc-200 transition hover:border-amber-300 hover:text-amber-100"
+          >
+            원문 보기
+            <ArrowUpRight className="size-4" />
+          </Link>
         </div>
       </div>
       <div className="border-t border-white/5 bg-black/30 px-6 py-4">
@@ -89,9 +102,9 @@ export function NewsCard({ article }: { article: NewsArticle }) {
           {article.tags.map((tag) => (
             <span
               key={tag}
-              className={`rounded-full px-3 py-1 text-zinc-200/80 ${tone.chipBorder} ${tone.chipBg}`}
+              className={`rounded-full px-3 py-1 text-zinc-200/80 ${tone.chipBorder} ${tone.chipBg} ${tone.chipText}`}
             >
-              {tag}
+              #{tag}
             </span>
           ))}
         </div>
